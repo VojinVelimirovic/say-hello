@@ -1,17 +1,18 @@
-import { Link } from "react-router-dom";
 import Logo from "../ui/Logo";
 import Button from "../ui/Button";
 import { useConfirmationEmail } from "../components/User/hooks/useConfirmationEmail";
 import { useChat } from "../context/UserContext";
+import { Link, useLocation } from "react-router-dom";
 
 function VerifyEmail() {
   const { user, logout } = useChat();
+  const location = useLocation();
+  const email = location.state?.email ?? user?.email;
   const { mutate: conformingEmail } = useConfirmationEmail();
-  
 
   const handleResendEmail = () => {
-    if (user?.email) {
-      conformingEmail(user.email);
+    if (email) {
+      conformingEmail(email);
     } else {
       console.error("No email available for confirmation.");
     }
